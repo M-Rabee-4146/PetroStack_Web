@@ -1,4 +1,5 @@
 # PetroStack — Oil Agency Management Software
+![alt text](image.png)
 
 Offline-first Windows management software for oil agencies, petrol pumps, and lubricant distributors in Pakistan. This repository contains the official bilingual (English / Urdu RTL) web landing page, interactive license activation preview, and legal/SEO pages for PetroStack.
 
@@ -41,43 +42,6 @@ Offline-first Windows management software for oil agencies, petrol pumps, and lu
 - **Animations:** Framer Motion v12 (scroll reveals + `prefers-reduced-motion` support)
 - **Icons & Notifications:** Heroicons (`@heroicons/react`), custom brand SVGs, `react-hot-toast`
 - **i18n:** Built-in English (`LTR`) and Urdu (`RTL` with Noto Nastaliq Urdu) switcher
-
----
-
-## Project Structure
-
-```text
-public/
-  robots.txt             # Search engine crawl rules
-  sitemap.xml            # Sitemap for /, /terms, /privacy
-src/
-  components/
-    icons/BrandIcons.jsx # WhatsApp, Instagram, and GitHub SVG icons
-    mockups/             # Interactive desktop app & feature previews
-    Header.jsx           # Sticky navbar with language toggle
-    Hero.jsx             # Framed app preview & primary download CTA
-    SocialProof.jsx      # Key offline, encryption, trial, and print highlights
-    Problem.jsx          # Paper khata pain points
-    Features.jsx         # Core, security, and counter-speed features
-    Steps.jsx            # 4-step onboarding & license activation flow
-    LicenseActivation.jsx# Interactive Machine ID & RS256 activation preview
-    Faq.jsx              # Expandable FAQ accordion
-    FinalCta.jsx         # Bottom call-to-action band
-    Footer.jsx           # Navigation, social links, and legal links
-    Loading.jsx          # Minimal startup splash loader
-    Reveal.jsx           # Scroll-triggered reveal components
-  config/
-    site.js              # Installer download URL, WhatsApp, Instagram, GitHub
-    media.js             # Optional real screenshots and testimonials
-    branding.js          # Brand configuration
-  i18n/
-    en.js                # English copy (landing + legal pages)
-    ur.js                # Urdu copy (landing + legal pages)
-    LanguageProvider.jsx # Persisted LTR/RTL language context
-  pages/
-    LandingPage.jsx      # Main product landing page
-    LegalPage.jsx        # Shared Terms of Service & Privacy Policy page
-```
 
 ---
 
