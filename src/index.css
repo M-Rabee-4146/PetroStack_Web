@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  /* Clean Ledger Neutrals — replaces warm yellow/parchment tones */
+  --color-paper: #f4f5f6;        /* Main page canvas (matches desktop app #f4f5f6) */
+  --color-paper-deep: #eceef1;   /* Subtle alternating section surface */
+  --color-sheet: #ffffff;        /* Crisp white cards, modals, & FAQ surface */
+  --color-ink: #1f2328;          /* Primary slate ink (matches desktop app #1f2328) */
+  --color-muted: #57606a;        /* Secondary slate text (matches desktop app #57606a) */
+  --color-rule: #d8dee4;         /* Crisp 1px Apple/GitHub-style hairline borders */
+
+  /* Brand Crimson & Semantic Accents (FinalCta gradient preserved) */
+  --color-crimson: #c2191f;
+  --color-crimson-dark: #9c1014;
+  --color-maroon: #3b080b;
+  --color-credit: #1a7f37;
+
+  --font-display:  "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-paper font-body text-ink antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-crimson);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  /* Crisp ledger lines on pure white sheet (no yellow tint) */
+  .ruled {
+    background-color: var(--color-sheet);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 39px, #e5e7eb 39px 40px);
+  }
+  .h-section {
+    @apply text-3xl font-bold tracking-tight sm:text-[2.75rem] sm:leading-[1.08];
+  }
+}
+
+/* Urdu typography overrides */
+html[lang="ur"] body,
+html[lang="ur"] :is(h1, h2, h3) {
+  font-family: var(--font-urdu);
+  letter-spacing: 0;
+}
+html[lang="ur"] :is(p, li, a, button, summary) {
+  line-height: 2.15;
+}
+html[lang="ur"] :is(h1, h2, h3) {
+  line-height: 1.9;
+}
+html[lang="ur"] h1 {
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+}
+html[lang="ur"] .app-ui,
+html[lang="ur"] .app-ui :is(p, li, a, button, h3) {
+  font-family: var(--font-body);
+  line-height: 1.45;
+}
