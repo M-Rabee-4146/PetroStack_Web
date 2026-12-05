@@ -75,5 +75,5 @@ Update `src/config/site.js` to customize:
 ## Author
 
 Developed by **Muhammad Rabee**  
-- GitHub: [@Muhammad-Rabee](https://github.com/Muhammad-Rabee)  
+- GitHub: [@M-Rabee-4146](https://github.com/M-Rabee-4146)  
 - Instagram: [@2x.designers](https://instagram.com/2x.designers)
